@@ -1,0 +1,134 @@
+:root{
+  --card-w: 320px;
+  --card-h: 440px;
+  --radius: 16px;
+  --shadow: 0 12px 24px rgba(0,0,0,.15);
+  --front: #ffffff;
+  --back: #0f172a;       /* slate-900 */
+  --accent: #6366f1;     /* indigo-500 */
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: #f6f7fb;
+  color: #0f172a;
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.grid{
+  display: grid;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.card{ width: var(--card-w); }
+
+/* Perspective on the parent to create depth */
+.card__scene{
+  perspective: 1000px;
+}
+
+/* The 3D object that will rotate */
+.card__inner{
+  position: relative;
+  width: 100%;
+  height: var(--card-h);
+  transform-style: preserve-3d;              /* Maintain 3D space for children */
+  transition: transform .6s ease;            /* Smooth animation */
+  border-radius: var(--radius);
+}
+
+/* Flip on hover (and keyboard focus for accessibility) */
+.card:hover .card__inner,
+.card:focus-within .card__inner{
+  transform: rotateY(180deg);                /* Horizontal flip */
+}
+
+/* Shared face styles */
+.card__face{
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--front);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+
+  backface-visibility: hidden;               /* Hide the rear side when facing away */
+  -webkit-backface-visibility: hidden;
+}
+
+/* FRONT */
+.card__media{ margin: 0; height: 60%; }
+.card__media img{
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+}
+.card__face--front .card__content{
+  padding: 1.25rem;
+  align-self: end;
+  color: #fff;
+  /* Soft gradient for text readability on image overlap */
+  background: linear-gradient(to top, rgba(15,23,42,.7), rgba(15,23,42,0) 60%);
+  margin-top: -3.5rem;
+}
+
+/* BACK */
+.card__face--back{
+  background: var(--back);
+  color: #e5e7eb;                            /* slate-200 */
+  transform: rotateY(180deg);
+  padding: 1.25rem;
+  align-content: start;
+}
+
+.card__content{ display: grid; gap: .5rem; }
+h3{ margin: 0; font-size: 1.3rem; }
+p{ margin: 0; opacity: .9; }
+
+/* Pills */
+.pill-list{
+  list-style: none;
+  padding: 0; margin: .5rem 0 1rem;
+  display: flex; flex-wrap: wrap; gap: .5rem;
+}
+.pill-list li{
+  font-size: .8rem;
+  padding: .25rem .5rem;
+  border-radius: 999px;
+  background: rgba(99,102,241,.15);
+  color: #c7d2fe; /* indigo-200 */
+}
+
+/* Button */
+.btn{
+  display: inline-block;
+  text-decoration: none;
+  padding: .6rem 1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(99,102,241,.35);
+  transition: transform .2s ease;
+}
+.btn:hover,
+.btn:focus{ transform: translateY(-1px); }
+
+/* Visually hidden text for a11y */
+.visually-hidden,
+.sr-only{
+  position: absolute !important;
+  width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,1px,1px); border: 0;
+}
+
+/* Small screens */
+@media (max-width: 360px){
+  :root{ --card-w: 92vw; --card-h: 440px; }
+}
