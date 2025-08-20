@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <title>3D Flip Card (HTML & CSS)</title>
+</head>
+<body>
+  <main class="page">
+    <h1 class="visually-hidden">3D Flip Card Demo</h1>
+
+    <section class="grid" aria-label="Flip card examples">
+      <article class="card" aria-label="Profile flip card">
+        <div class="card__scene">
+          <div class="card__inner">
+            <!-- FRONT -->
+            <div class="card__face card__face--front">
+              <figure class="card__media">
+                <img
+                  src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=900&q=60"
+                  alt="Abstract gradient cover image" />
+                <figcaption class="sr-only">Cover image</figcaption>
+              </figure>
+
+              <div class="card__content">
+                <h3>Alex Morgan</h3>
+                <p>Frontend Developer • Micro-interactions fan</p>
+              </div>
+            </div>
+
+            <!-- BACK -->
+            <div class="card__face card__face--back">
+              <div class="card__content">
+                <h3>About Alex</h3>
+                <p>
+                  Builds modern, accessible UIs with HTML, CSS, and React.
+                  Focus on performance & smooth, natural animations.
+                </p>
+
+                <ul class="pill-list" aria-label="Skills">
+                  <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>React</li>
+                </ul>
+
+                <a class="btn" href="#" aria-label="Learn more about Alex">Learn More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
